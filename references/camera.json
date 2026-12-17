@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "PocketCamera",
+  "mode": "reference",
+  "units": "mm",
+  "source": {"image": "教学示例，非实物测量", "view": "右前上方", "direction": [0.58, -1, 0.38], "lens_mm": 58},
+  "params": {
+    "W": {"value": 120, "source": "given", "note": "示例机身宽"},
+    "H": {"value": "=W*0.6", "source": "estimated", "note": "正面高宽比"},
+    "D": {"value": 36, "source": "assumed", "note": "机身深度"},
+    "X": {"value": "=W/16", "source": "estimated", "note": "镜头横向偏心"},
+    "Z": {"value": "=H/2-2", "source": "estimated", "note": "镜头中心高"}
+  },
+  "assumptions": ["按外观分件，颜色及材质按示例设定", "镜片用不透明曲面近似"],
+  "unknowns": ["背部控件、内部光学结构和连接方式"],
+  "objects": [
+    {"name":"机身", "type":"box", "size":["=W","=D","=H-16"], "location":[0,0,"=(H-16)/2"],
+     "bevel":5, "material":{"color":"#237570","roughness":0.52}},
+    {"name":"顶盖", "type":"box", "size":["=W","=D",16], "location":[0,0,"=H-8"],
+     "bevel":3, "material":{"color":"#E6DABD","metallic":0.48}},
+    {"name":"快门", "type":"cylinder", "d":14, "h":5, "location":["=-W/3",0,"=H+2.5"],
+     "bevel":1.2, "material":{"color":"#E87336","metallic":0.28}},
+    {"name":"镜筒", "type":"profile", "location":["=X","=-D/2","=Z"], "rotation":[0,0,-90],
+     "features":[{"name":"阶梯截面", "op":"revolve",
+       "section":[[0,0],[0,27],[5,27],[5,23],[19,23],[19,21],[26,21],[26,17],[21,17],[21,0]]}],
+     "bevel":0.45, "material":{"color":"#242933","metallic":0.52,"roughness":0.28}},
+    {"name":"装饰环", "type":"profile", "location":["=X","=-D/2","=Z"], "rotation":[0,0,-90],
+     "features":[{"name":"环截面", "op":"revolve", "section":[[7,23],[7,23.5],[9,23.5],[9,23]]}],
+     "material":{"color":"#E9A751","metallic":0.72}},
+    {"name":"镜片", "type":"ellipsoid", "size":[33,4,33], "location":["=X","=-D/2-23","=Z"],
+     "material":{"color":"#172C44","metallic":0.48,"roughness":0.12}},
+    {"name":"取景窗", "type":"box", "size":[20,3,10], "location":["=W/3","=-D/2-1.5","=H-8"],
+     "bevel":1.35, "material":{"color":"#203142","roughness":0.2}},
+    {"name":"指示灯", "type":"cylinder", "d":5, "h":2, "location":["=-W/3","=-D/2-1","=H-8"], "rotation":[90,0,0],
+     "bevel":0.6, "material":{"color":"#DC5B32"}}
+  ],
+  "checks": {"size":["=W","=D+26","=H+5"]}
+}
